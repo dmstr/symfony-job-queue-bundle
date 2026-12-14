@@ -6,6 +6,24 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the major version is 0, a minor release may contain breaking changes.
 
+## [Unreleased]
+
+### Changed
+
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, processors, input validation, resources, pruning, permissions, upgrading, development). The README now names the status `completed` (it said `done`) and the Messenger routing of `JobMessage` and `PruneJobs`.
+- The package description names the input validation, the API resource and the pruning.
+- Example job types and test data are neutral; two comments no longer name one platform as the home of the permission voter.
+
+### Fixed
+
+- `JobProcessorInterface` is autoconfigured with the tag `dmstr.job_queue.processor`, the tag `JobProcessorRegistry` reads. Before, a processor was only found when the application tagged it by hand, and the registry's `#[TaggedIterator]` attribute named the unused tag `app.job_processor`; it now names the same tag. Processors that are already tagged keep working.
+- `symfony/yaml` is a runtime requirement: the bundle loads `config/services.yaml`, and without the component the container build failed. It was only a dev dependency.
+- `api-platform/symfony`, `api-platform/doctrine-orm`, `symfony/security-bundle` and `symfony/expression-language` are runtime requirements. The prune state processor and the resource filters need API Platform to build the container; without SecurityBundle API Platform skipped the `security` expressions, and without expression-language each request to the resource ended in 500. They were only dev dependencies.
+
+### Added
+
+- `LICENSE` file (MIT, as declared in `composer.json`).
+
 ## [0.8.0] - 2026-11-27
 
 ### Changed
@@ -111,6 +129,7 @@ Replace `Dmstr\SymfonyJobQueue\JobQueueBundle::class` with `Dmstr\SymfonyJobQueu
 
 - Initial release.
 
+[Unreleased]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.8.0...HEAD
 [0.8.0]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.7.0...0.8.0
 [0.7.0]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.6.1...0.7.0
 [0.6.1]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.6.0...0.6.1
