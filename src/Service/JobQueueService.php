@@ -34,7 +34,7 @@ class JobQueueService
      * @param string|null         $operationName API Platform operation name
      *                                           (e.g. "ref_project_scan").
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException when the input violates the schema (HTTP 422)
+     * @throws \Dmstr\OpenApiJsonSchema\Exception\InputValidationException when the input violates the schema (HTTP 422)
      * @throws \LogicException when no input schema is resolved for the operation
      * @throws \JsonException when the input cannot be encoded as JSON (e.g. invalid UTF-8)
      */

@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the major version is 0, a minor release may contain breaking changes.
 
+## [0.8.1] - 2026-12-15
+
+### Changed
+
+- Requires `dmstr/openapi-json-schema-bundle` `^0.7.0`; `^0.5.0` and `^0.6.0` are no longer allowed. `JobQueueService::createAndDispatch()` with an operation name, the prune operation `job_prune` and its command therefore reject invalid input with the dependency's `Dmstr\OpenApiJsonSchema\Exception\InputValidationException` instead of Symfony's `UnprocessableEntityHttpException`, and malformed JSON of the prune body with `MalformedInputException` instead of `BadRequestHttpException`. Status codes (422, 400) and message texts are unchanged, so REST responses are the same. Code that catches `UnprocessableEntityHttpException`, `BadRequestHttpException` or `HttpException` around `createAndDispatch()` no longer matches; catch `HttpExceptionInterface`, `\RuntimeException` or the dependency's `InputRejectedExceptionInterface` instead.
+
 ## [0.8.0] - 2026-11-27
 
 ### Changed
