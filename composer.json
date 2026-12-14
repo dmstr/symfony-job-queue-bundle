@@ -1,6 +1,6 @@
 {
     "name": "dmstr/symfony-job-queue-bundle",
-    "description": "Persisted job tracking on top of Symfony Messenger: Job entity with status, JobQueueService for dispatch, JobMessage/JobMessageHandler for async execution.",
+    "description": "Persisted jobs on top of Symfony Messenger: input validated against JSON schemas, run by tagged processors, exposed as an API Platform resource with pruning of finished jobs.",
     "type": "symfony-bundle",
     "license": "MIT",
     "authors": [
