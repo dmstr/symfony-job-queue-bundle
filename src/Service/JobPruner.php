@@ -18,7 +18,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * Works on DBAL in batches of ids, so a large table is not loaded into the
  * entity manager and no single statement locks it for long. The age is taken
  * from `created_at`, the indexed column. MySQL does not return the freed
- * space to the file system on its own; see the README.
+ * space to the file system on its own; see docs/pruning.md.
  */
 class JobPruner
 {

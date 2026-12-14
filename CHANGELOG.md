@@ -10,13 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `JobProcessorRegistry` no longer carries a `#[TaggedIterator]` attribute (deprecated since Symfony 7.1). It named the unused tag `app.job_processor`, but the explicit `$processors` argument in `config/services.yaml` overrode it, so it had no effect; that argument is now the only place the tag is set.
 - README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, processors, input validation, resources, pruning, permissions, upgrading, development). The README now names the status `completed` (it said `done`) and the Messenger routing of `JobMessage` and `PruneJobs`.
 - The package description names the input validation, the API resource and the pruning.
 - Example job types and test data are neutral; two comments no longer name one platform as the home of the permission voter.
 
 ### Fixed
 
-- `JobProcessorInterface` is autoconfigured with the tag `dmstr.job_queue.processor`, the tag `JobProcessorRegistry` reads. Before, a processor was only found when the application tagged it by hand, and the registry's `#[TaggedIterator]` attribute named the unused tag `app.job_processor`; it now names the same tag. Processors that are already tagged keep working.
+- `JobProcessorInterface` is autoconfigured with the tag `dmstr.job_queue.processor`, the tag `JobProcessorRegistry` reads. Before, a processor was only found when the application tagged it by hand. Processors that are already tagged keep working.
 - `symfony/yaml` is a runtime requirement: the bundle loads `config/services.yaml`, and without the component the container build failed. It was only a dev dependency.
 - `api-platform/symfony`, `api-platform/doctrine-orm`, `symfony/security-bundle` and `symfony/expression-language` are runtime requirements. The prune state processor and the resource filters need API Platform to build the container; without SecurityBundle API Platform skipped the `security` expressions, and without expression-language each request to the resource ended in 500. They were only dev dependencies.
 
