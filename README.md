@@ -51,8 +51,8 @@ The application has to provide four things.
 | no operation name (`null`) | no validation, the job is created |
 | valid input | the job is created with the input unchanged |
 | empty input `[]` | validated as an empty object |
-| invalid input | `UnprocessableEntityHttpException` (HTTP 422), message `Input validation failed for operation "<name>": <errors>` with a compact JSON error list |
-| no schema resolved for the operation, or the schema file is unreadable or not valid JSON | `\LogicException('No input schema for operation "<name>"')`, HTTP 500 through the API |
+| invalid input | `Dmstr\OpenApiJsonSchema\Exception\InputValidationException` (HTTP 422, implements `HttpExceptionInterface`), message `Input validation failed for operation "<name>": <errors>` with a compact JSON error list |
+| no schema resolved for the operation, or the schema file is unreadable or not valid JSON | `NoInputSchemaException` (a `\LogicException`, message `No input schema for operation "<name>"`), HTTP 500 through the API |
 | input that cannot be encoded as JSON (e.g. invalid UTF-8) | `\JsonException` |
 
 Every operation whose name is passed when creating a job therefore needs an input schema; for free-form input, pass no operation name.
