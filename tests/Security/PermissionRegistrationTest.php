@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 final class PermissionRegistrationTest extends TestCase
 {
-    /** Copied from za7-core. */
+    /** The permission format a collecting voter expects: <scope>:<action>. */
     private const PERMISSION_PATTERN = '/^[a-z][a-z0-9]*:[a-z][a-z0-9_]*$/';
 
     public function testOneCarrierWithTheReadAndPrunePermissions(): void

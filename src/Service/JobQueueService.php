@@ -29,10 +29,10 @@ class JobQueueService
      * the job is persisted or dispatched. Without an operation name the input
      * is not validated.
      *
-     * @param string              $type          Job type (e.g. "project_scan").
+     * @param string              $type          Job type (e.g. "report_export").
      * @param array<string,mixed> $inputData     Decoded request body.
      * @param string|null         $operationName API Platform operation name
-     *                                           (e.g. "ref_project_scan").
+     *                                           (e.g. "report_export").
      *
      * @throws \Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException when the input violates the schema (HTTP 422)
      * @throws \LogicException when no input schema is resolved for the operation

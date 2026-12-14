@@ -44,9 +44,9 @@ final class JobTest extends TestCase
         $completed = new \DateTimeImmutable('2026-01-01 10:05:00');
 
         $result = $job
-            ->setType('ref_project_scan')
+            ->setType('report_export')
             ->setStatus('completed')
-            ->setInputData(['apiConfiguration' => ['uuid' => '5302d197']])
+            ->setInputData(['reportId' => '5302d197'])
             ->setResultData(['imported' => 42])
             ->setErrorMessage('none')
             ->setProgress(100)
@@ -54,9 +54,9 @@ final class JobTest extends TestCase
             ->setCompletedAt($completed);
 
         self::assertSame($job, $result, 'setters must be fluent');
-        self::assertSame('ref_project_scan', $job->getType());
+        self::assertSame('report_export', $job->getType());
         self::assertSame('completed', $job->getStatus());
-        self::assertSame(['apiConfiguration' => ['uuid' => '5302d197']], $job->getInputData());
+        self::assertSame(['reportId' => '5302d197'], $job->getInputData());
         self::assertSame(['imported' => 42], $job->getResultData());
         self::assertSame('none', $job->getErrorMessage());
         self::assertSame(100, $job->getProgress());

@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace Dmstr\SymfonyJobQueue\Security;
 
 /**
- * Carries the container tag "za7_core.permission" for the permission this
- * bundle checks; the voter itself lives in za7-core.
+ * Carries the container tag "za7_core.permission" for the permissions this
+ * bundle checks; the voter that decides them belongs to the application.
  *
  * "job:read" is used twice, in two separate worlds that merely share the
  * string: as permission here, and as serializer normalization group of the
