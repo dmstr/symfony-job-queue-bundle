@@ -12,7 +12,7 @@ class JobProcessorRegistry
      * @param iterable<JobProcessorInterface> $processors
      */
     public function __construct(
-        #[TaggedIterator('app.job_processor')]
+        #[TaggedIterator('dmstr.job_queue.processor')]
         private readonly iterable $processors
     ) {
     }

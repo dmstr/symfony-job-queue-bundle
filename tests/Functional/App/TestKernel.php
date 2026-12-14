@@ -129,6 +129,7 @@ final class TestKernel extends Kernel
         // Without Monolog the framework logger writes to stderr and floods the test output.
         $services->set('logger', NullLogger::class);
         $services->set(TestAuthenticator::class);
+        $services->set(EchoJobProcessor::class)->autoconfigure();
         $services->set(MapPermissionVoter::class)
             ->args([
                 '$registered' => '%test.registered_permissions%',

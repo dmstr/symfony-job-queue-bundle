@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 namespace Dmstr\SymfonyJobQueue;
 
+use Dmstr\SymfonyJobQueue\Service\Job\JobProcessorInterface;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -22,6 +23,11 @@ final class SymfonyJobQueueBundle extends AbstractBundle
         // Root of the bundle, for the input schemas next to its entities
         $builder->setParameter('dmstr_job_queue.dir', \dirname(__DIR__));
         $container->import(__DIR__ . '/../config/services.yaml');
+
+        // Every autoconfigured processor reaches JobProcessorRegistry without
+        // an explicit tag in the application
+        $builder->registerForAutoconfiguration(JobProcessorInterface::class)
+            ->addTag('dmstr.job_queue.processor');
     }
 
     public function configure(DefinitionConfigurator $definition): void
