@@ -4,15 +4,12 @@
 
 namespace Dmstr\SymfonyJobQueue\Service\Job;
 
-use Symfony\Component\DependencyInjection\Attribute\TaggedIterator;
-
 class JobProcessorRegistry
 {
     /**
      * @param iterable<JobProcessorInterface> $processors
      */
     public function __construct(
-        #[TaggedIterator('app.job_processor')]
         private readonly iterable $processors
     ) {
     }

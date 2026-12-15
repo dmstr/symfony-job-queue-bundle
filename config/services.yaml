@@ -19,8 +19,8 @@ services:
         tags:
             - { name: messenger.message_handler }
 
-    # Announces the permission this bundle checks to the za7-core permission
-    # voter (container tag, plain string; inert without za7-core).
+    # Announces the permissions this bundle checks to a voter that collects
+    # the tag (plain string; inert without such a voter).
     Dmstr\SymfonyJobQueue\Security\JobPermissions:
         tags:
             - { name: za7_core.permission, permission: !php/const Dmstr\SymfonyJobQueue\Security\JobPermissions::READ }
