@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `LICENSE` file (MIT, as declared in `composer.json`).
+
 ### Changed
 
 - `JobProcessorRegistry` no longer carries a `#[TaggedIterator]` attribute (deprecated since Symfony 7.1). It named the unused tag `app.job_processor`, but the explicit `$processors` argument in `config/services.yaml` overrode it, so it had no effect; that argument is now the only place the tag is set.
@@ -21,9 +25,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `symfony/yaml` is a runtime requirement: the bundle loads `config/services.yaml`, and without the component the container build failed. It was only a dev dependency.
 - `api-platform/symfony`, `api-platform/doctrine-orm`, `symfony/security-bundle` and `symfony/expression-language` are runtime requirements. The prune state processor and the resource filters need API Platform to build the container; without SecurityBundle API Platform skipped the `security` expressions, and without expression-language each request to the resource ended in 500. They were only dev dependencies.
 
-### Added
+## [0.8.1] - 2026-12-15
 
-- `LICENSE` file (MIT, as declared in `composer.json`).
+### Changed
+
+- Requires `dmstr/openapi-json-schema-bundle` `^0.7.0`; `^0.5.0` and `^0.6.0` are no longer allowed. `JobQueueService::createAndDispatch()` with an operation name, the prune operation `job_prune` and its command therefore reject invalid input with the dependency's `Dmstr\OpenApiJsonSchema\Exception\InputValidationException` instead of Symfony's `UnprocessableEntityHttpException`, and malformed JSON of the prune body with `MalformedInputException` instead of `BadRequestHttpException`. Status codes (422, 400) and message texts are unchanged, so REST responses are the same. Code that catches `UnprocessableEntityHttpException`, `BadRequestHttpException` or `HttpException` around `createAndDispatch()` no longer matches; catch `HttpExceptionInterface`, `\RuntimeException` or the dependency's `InputRejectedExceptionInterface` instead.
 
 ## [0.8.0] - 2026-11-27
 
@@ -130,7 +136,8 @@ Replace `Dmstr\SymfonyJobQueue\JobQueueBundle::class` with `Dmstr\SymfonyJobQueu
 
 - Initial release.
 
-[Unreleased]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.8.0...HEAD
+[Unreleased]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.8.1...HEAD
+[0.8.1]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.8.0...0.8.1
 [0.8.0]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.7.0...0.8.0
 [0.7.0]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.6.1...0.7.0
 [0.6.1]: https://github.com/dmstr/symfony-job-queue-bundle/compare/0.6.0...0.6.1

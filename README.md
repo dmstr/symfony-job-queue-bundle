@@ -8,7 +8,7 @@ Persisted background jobs on top of Symfony Messenger. Every job is a row in `dm
 
 ## Installation
 
-Requirements: PHP >= 8.5, Symfony 7 with Messenger, SecurityBundle and ExpressionLanguage, API Platform 4, Doctrine ORM 3 with DoctrineBundle, [dmstr/openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) ^0.5 or ^0.6. DoctrineMigrationsBundle is optional and creates the table.
+Requirements: PHP >= 8.5, Symfony 7 with Messenger, SecurityBundle and ExpressionLanguage, API Platform 4, Doctrine ORM 3 with DoctrineBundle, [dmstr/openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) ^0.7. DoctrineMigrationsBundle is optional and creates the table.
 
 ```bash
 composer require dmstr/symfony-job-queue-bundle

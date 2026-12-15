@@ -6,12 +6,19 @@
 
 Steps for the releases that need action. All other changes are listed in the [CHANGELOG](../CHANGELOG.md).
 
+## 0.8.0 to 0.8.1
+
+The bundle requires dmstr/openapi-json-schema-bundle `^0.7.0`. Invalid input to `createAndDispatch()` with an operation name, to the prune operation `job_prune` and to `app:jobs:prune` throws the dependency's `Dmstr\OpenApiJsonSchema\Exception\InputValidationException` instead of `UnprocessableEntityHttpException`, and a malformed JSON prune body throws `MalformedInputException` instead of `BadRequestHttpException`. Status codes (422, 400) and messages are unchanged, so REST clients need no change.
+
+1. Update dmstr/openapi-json-schema-bundle to `^0.7.0` together with this bundle.
+2. Replace catches of `UnprocessableEntityHttpException`, `BadRequestHttpException` or `HttpException` around `createAndDispatch()` with `HttpExceptionInterface`, `\RuntimeException` or the dependency's `InputRejectedExceptionInterface`.
+
 ## 0.6.x to 0.7.0
 
 `JobQueueService` validates through `InputSchemaValidator` of dmstr/openapi-json-schema-bundle and resolves the schema through its whole resolver chain.
 
 1. Provide an input schema, through a resolver tagged `dmstr_openapi_json_schema.input_resolver`, for every operation whose name is passed to `createAndDispatch()`, or pass no operation name for free-form input. An operation name without a schema now throws `\LogicException` instead of skipping validation, see [input-validation.md](input-validation.md).
-2. Switch clients and tests that expect 400 on invalid input to 422 (`UnprocessableEntityHttpException`).
+2. Switch clients and tests that expect 400 on invalid input to 422 (`UnprocessableEntityHttpException`, `InputValidationException` since 0.8.1).
 3. Adjust code that parses the error list in the exception message (compact JSON, `/` no longer escaped) or catches `\RuntimeException` around job creation.
 
 ## 0.4.x to 0.5.0

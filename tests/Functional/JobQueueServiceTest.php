@@ -13,7 +13,7 @@ use Dmstr\SymfonyJobQueue\Tests\Functional\App\TestKernel;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Dmstr\OpenApiJsonSchema\Exception\InputValidationException;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 
@@ -58,7 +58,7 @@ final class JobQueueServiceTest extends KernelTestCase
         $caught = null;
         try {
             $this->service->createAndDispatch('test', ['foo' => 1], JobPruneProcessor::OPERATION);
-        } catch (UnprocessableEntityHttpException $caught) {
+        } catch (InputValidationException $caught) {
         }
 
         self::assertNotNull($caught, 'Invalid input must be rejected');
